@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat Bridge Exporter</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Active tab</p>
+          <h1>Export visible chat</h1>
+        </div>
+        <span class="status-dot" aria-hidden="true"></span>
+      </header>
+
+      <section class="controls" aria-label="Export settings">
+        <label class="field">
+          <span>Format</span>
+          <select id="format">
+            <option value="markdown">Markdown</option>
+            <option value="json">JSON</option>
+            <option value="text">Plain text</option>
+          </select>
+        </label>
+
+        <label class="toggle">
+          <input id="saveAs" type="checkbox" checked>
+          <span>Ask where to save</span>
+        </label>
+
+        <label class="toggle">
+          <input id="includeFiles" type="checkbox" checked>
+          <span>Include detected files as ZIP</span>
+        </label>
+      </section>
+
+      <button id="exportButton" class="primary-button" type="button">
+        <span class="download-icon" aria-hidden="true"></span>
+        <span id="buttonText">Download chat</span>
+      </button>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <pre id="preview" class="preview" hidden></pre>
+
+      <footer>
+        Reads only the current page. No server, no account connection.
+      </footer>
+    </main>
+
+    <script src="zip.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Bridge Exporter",
+  "short_name": "Chat Exporter",
+  "version": "0.1.0",
+  "description": "Download the AI chat currently visible in your active tab, with optional detected attachments bundled as ZIP.",
+  "permissions": ["activeTab", "downloads", "scripting", "storage"],
+  "action": {
+    "default_title": "Export visible AI chat",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/service-worker.js"
+  }
+}
