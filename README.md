@@ -4,6 +4,12 @@ Chat Bridge Exporter is a local-first Chrome extension that downloads the AI cha
 
 The extension does not connect to any account, call any backend, or scrape hidden server-side history. It reads the DOM that Chrome has already rendered on the page you are viewing.
 
+## Use cases
+
+- Hand off an ongoing AI-assisted project to a different assistant without copying individual messages.
+- Keep a local, human-readable record of research or development work.
+- Archive the visible conversation and available attachments together so they can be reviewed independently.
+
 ## Features
 
 - Exports visible chat turns from ChatGPT, Claude, Gemini, Perplexity, Copilot, Poe, You.com, and generic chat UIs.
