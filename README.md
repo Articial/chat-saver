@@ -4,6 +4,12 @@ Chat Bridge Exporter is a local-first Chrome extension that downloads the AI cha
 
 The extension does not connect to any account, call any backend, or scrape hidden server-side history. It reads the DOM that Chrome has already rendered on the page you are viewing.
 
+## Use cases
+
+- Hand off an ongoing AI-assisted project to a different assistant without copying individual messages.
+- Keep a local, human-readable record of research or development work.
+- Archive the visible conversation and available attachments together so they can be reviewed independently.
+
 ## Features
 
 - Exports visible chat turns from ChatGPT, Claude, Gemini, Perplexity, Copilot, Poe, You.com, and generic chat UIs.
@@ -13,6 +19,33 @@ The extension does not connect to any account, call any backend, or scrape hidde
 - Uses only `activeTab`, `scripting`, `downloads`, and `storage` permissions.
 - Runs entirely in the browser.
 - Keeps output auditable and easy to paste into another AI platform.
+
+## Export workflow
+
+```mermaid
+flowchart LR
+    A["Visible AI chat in active tab"] --> B["Content script: message and attachment detection"]
+    P["Extension popup: export settings"] --> C["Background service worker"]
+    C --> B
+    B --> C
+    C --> P
+    P --> D["Markdown / JSON / TXT"]
+    P --> E["Local ZIP with accessible attachments"]
+```
+
+The key design choice is that extraction happens in the active browser tab only when requested. Formatting and packaging happen locally in the popup; there is no central chat-history service.
+
+## Try a two-minute demo
+
+1. Load the unpacked extension using the steps below.
+2. Open a non-sensitive AI conversation with a few test messages and, optionally, a small test image.
+3. Click the extension, choose Markdown and leave the ZIP option enabled.
+4. Open the downloaded archive. Inspect the conversation, attachment manifest and any included assets.
+5. Repeat with JSON or plain text to compare the output formats.
+
+Only export data that you are authorized to retain. The demo should use sample content, not your personal conversation history.
+
+**Verification:** Run `npm run verify` from the repository root with Node.js to check JavaScript syntax and parse the manifest. This is a static check, not a full integration test across supported providers.
 
 ## Install locally
 
